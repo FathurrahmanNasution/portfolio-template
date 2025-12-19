@@ -186,6 +186,10 @@ const Portfolio = () => {
           box-sizing: border-box;
         }
 
+        html {
+          scroll-behavior: smooth;
+        }
+
         .portfolio {
           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
           background-color: #0f172a;
@@ -318,8 +322,8 @@ const Portfolio = () => {
           position: relative;
           z-index: 1;
           transition: all 1s;
-          transform: translateY(0);
-          opacity: 1;
+          transform: translateY(40px);
+          opacity: 0;
         }
 
         .hero-content.fade-in {
@@ -407,6 +411,11 @@ const Portfolio = () => {
 
         .fade-in-section {
           transition: all 1s;
+          opacity: 0;
+          transform: translateY(40px);
+        }
+
+        .fade-in-section.visible {
           opacity: 1;
           transform: translateY(0);
         }
@@ -871,7 +880,7 @@ const Portfolio = () => {
       {/* About Section */}
       <section id="about" className="section-alt">
         <div className="container">
-          <div className={`about-content fade-in-section`}>
+          <div className={`about-content fade-in-section ${isVisible.about ? 'visible' : ''}`}>
             <h2 className="section-title">About Me</h2>
             <div className="about-text">
               <p>{aboutMe.intro}</p>
@@ -904,7 +913,7 @@ const Portfolio = () => {
       <section id="projects">
         <div className="container">
           <h2 className="section-title">Projects</h2>
-          <div className={`projects-grid fade-in-section`}>
+          <div className={`projects-grid fade-in-section ${isVisible.projects ? 'visible' : ''}`}>
             {projects.map((project, index) => (
               <div key={index} className="project-card">
                 <h3 className="project-title">{project.title}</h3>
@@ -967,7 +976,7 @@ const Portfolio = () => {
       <section id="skills" className="section-alt">
         <div className="container">
           <h2 className="section-title">Skills & Expertise</h2>
-          <div className={`skills-grid fade-in-section`}>
+          <div className={`skills-grid fade-in-section ${isVisible.skills ? 'visible' : ''}`}>
             {skills.map((skillCategory, index) => {
               const IconComponent = skillCategory.icon;
               return (
@@ -992,7 +1001,7 @@ const Portfolio = () => {
       <section id="certifications">
         <div className="container">
           <h2 className="section-title">Certifications & Achievements</h2>
-          <div className={`certifications-grid fade-in-section`}>
+          <div className={`certifications-grid fade-in-section ${isVisible.certifications ? 'visible' : ''}`}>
             {certifications.map((cert, index) => (
               <div key={index} className="cert-card">
                 <div className="cert-header">
@@ -1025,7 +1034,7 @@ const Portfolio = () => {
       <section id="contact" className="section-alt">
         <div className="container">
           <h2 className="section-title">Get In Touch</h2>
-          <div className={`contact-content fade-in-section`}>
+          <div className={`contact-content fade-in-section ${isVisible.contact ? 'visible' : ''}`}>
             <div className="contact-card">
               <p className="contact-description">
                 I'm always open to discussing new opportunities and collaborations.
